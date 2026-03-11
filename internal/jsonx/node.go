@@ -161,13 +161,10 @@ func (n *Node) Expand() {
 }
 
 func (n *Node) ExpandRecursively(level, maxLevel int) {
+	it := n.Next
 	if level >= maxLevel {
 		return
 	}
-	if n.IsCollapsed() {
-		n.Expand()
-	}
-	it := n.Next
 	for it != nil && it != n.End {
 		if it.HasChildren() {
 			it.ExpandRecursively(level+1, maxLevel)
@@ -175,6 +172,9 @@ func (n *Node) ExpandRecursively(level, maxLevel int) {
 		} else {
 			it = it.Next
 		}
+	}
+	if n.IsCollapsed() {
+		n.Expand()
 	}
 }
 
