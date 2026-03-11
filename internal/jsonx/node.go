@@ -44,9 +44,9 @@ func (n *Node) Append(child *Node) {
 	n.End.Next = child
 	child.Prev = n.End
 	if child.End == nil {
-		n.End = child
-	} else {
 		n.End = child.End
+	} else {
+		n.End = child
 	}
 }
 
