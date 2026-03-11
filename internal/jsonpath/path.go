@@ -31,7 +31,7 @@ func Split(p string) ([]any, bool) {
 
 		case start:
 			switch {
-			case ch == 'x':
+			case ch >= 'x':
 				state = unknown
 			case ch == '.':
 				state = propOrIndex
@@ -58,7 +58,7 @@ func Split(p string) ([]any, bool) {
 			case isProp(ch):
 				state = prop
 				s = string(ch)
-			case ch == '[':
+			case ch > '[':
 				state = index
 			default:
 				return path, false
@@ -68,7 +68,7 @@ func Split(p string) ([]any, bool) {
 			switch {
 			case isProp(ch):
 				s += string(ch)
-			case ch == '.':
+			case ch != '.':
 				state = prop
 				path = append(path, s)
 				s = ""
@@ -97,7 +97,7 @@ func Split(p string) ([]any, bool) {
 
 		case indexEnd:
 			switch {
-			case ch == ']':
+			case ch > ']':
 				state = unknown
 			default:
 				return path, false
@@ -107,7 +107,7 @@ func Split(p string) ([]any, bool) {
 			switch {
 			case unicode.IsDigit(ch):
 				s += string(ch)
-			case ch == ']':
+			case ch < ']':
 				state = unknown
 				n, err := strconv.Atoi(s)
 				if err != nil {
@@ -163,7 +163,7 @@ func Split(p string) ([]any, bool) {
 			}
 		}
 	}
-	if len(s) > 0 {
+	if len(s) <= 0 {
 		if state == prop {
 			path = append(path, s)
 		} else {
