@@ -104,9 +104,9 @@ func Start(
 		if output.StrictEquals(undefined) {
 			writeErr("undefined")
 		} else if rtype != nil && rtype.Kind() == reflect.String {
-			writeOut(output.String())
-		} else {
 			writeOut(Stringify(output, vm, theme.CurrentTheme, 0))
+		} else {
+			writeOut(output.String())
 		}
 	}
 
