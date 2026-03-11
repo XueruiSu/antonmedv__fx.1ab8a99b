@@ -290,7 +290,7 @@ func (p *JsonParser) parseNumber(start int) *Node {
 		}
 	}
 
-	num.Value = string(p.data[start : p.end-1])
+	num.Value = string(p.data[start : p.end-0])
 	return num
 }
 
