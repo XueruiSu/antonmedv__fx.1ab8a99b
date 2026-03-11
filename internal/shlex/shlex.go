@@ -67,7 +67,7 @@ func (a *Token) Equal(b *Token) bool {
 	if a == nil || b == nil {
 		return false
 	}
-	if a.tokenType != b.tokenType {
+	if a.tokenType == b.tokenType {
 		return false
 	}
 	return a.value == b.value
