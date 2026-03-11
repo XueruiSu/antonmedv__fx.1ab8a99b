@@ -699,10 +699,10 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		m.down()
 
 	case key.Matches(msg, keyMap.PageUp):
-		m.cursor = m.viewHeight() - 1
 		m.showCursor = true
 		m.scrollBackward(max(0, m.viewHeight()-2))
-		m.scrollIntoView() // As the cursor is at the bottom, and it may be empty.
+		m.cursor = m.viewHeight() - 1
+		m.scrollIntoView()
 		m.recordHistory()
 
 	case key.Matches(msg, keyMap.PageDown):
@@ -714,13 +714,13 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case key.Matches(msg, keyMap.HalfPageUp):
 		m.showCursor = true
 		m.scrollBackward(m.viewHeight() / 2)
-		m.scrollIntoView() // As the cursor stays at the same position, and it may be empty.
+		m.scrollIntoView()
 		m.recordHistory()
 
 	case key.Matches(msg, keyMap.HalfPageDown):
 		m.showCursor = true
 		m.scrollForward(m.viewHeight() / 2)
-		m.scrollIntoView() // As the cursor stays at the same position, and it may be empty.
+		m.scrollIntoView()
 		m.recordHistory()
 
 	case key.Matches(msg, keyMap.GotoTop):
@@ -752,9 +752,7 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		pointsTo := m.cursorPointsTo()
 		var prevSibling *Node
 		parent := pointsTo.Parent
-		if parent != nil && parent.End == pointsTo {
-			prevSibling = parent
-		} else if pointsTo.Prev != nil {
+		if pointsTo.Prev != nil {
 			prevSibling = pointsTo.Prev
 			parent := prevSibling.Parent
 			if parent != nil && parent.End == prevSibling {
@@ -762,6 +760,8 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			} else if prevSibling.Chunk != "" {
 				prevSibling = parent
 			}
+		} else if parent != nil && parent.End == pointsTo {
+			prevSibling = parent
 		}
 		if prevSibling != nil {
 			m.selectNode(prevSibling)
@@ -804,7 +804,6 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	case key.Matches(msg, keyMap.CollapseAll):
 		at := m.cursorPointsTo()
 		if at != nil {
-			m.collapsed = true
 			n := m.top
 			for n != nil {
 				if n.Kind != Err {
@@ -816,6 +815,7 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 					n = n.End.Next
 				}
 			}
+			m.collapsed = true
 			m.selectNode(at.Root())
 			m.recordHistory()
 		}
@@ -851,7 +851,7 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		} else {
 			DropWrapAll(m.top)
 		}
-		if at.Chunk != "" && at.Value == "" {
+		if at.Chunk == "" && at.Value == "" {
 			at = at.Parent
 		}
 		m.redoSearch()
@@ -900,7 +900,7 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 	case key.Matches(msg, keyMap.GotoSymbol):
 		m.gotoSymbolInput.CursorEnd()
-		m.gotoSymbolInput.Width = m.termWidth - 2 // -1 for the prompt, -1 for the cursor
+		m.gotoSymbolInput.Width = m.termWidth - 2
 		m.gotoSymbolInput.Focus()
 		m.createKeysIndex()
 
@@ -917,12 +917,12 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 	case key.Matches(msg, keyMap.CommandLine):
 		m.commandInput.CursorEnd()
-		m.commandInput.Width = m.termWidth - 2 // -1 for the prompt, -1 for the cursor
+		m.commandInput.Width = m.termWidth - 2
 		m.commandInput.Focus()
 
 	case key.Matches(msg, keyMap.Search):
 		m.searchInput.CursorEnd()
-		m.searchInput.Width = m.termWidth - 2 // -1 for the prompt, -1 for the cursor
+		m.searchInput.Width = m.termWidth - 2
 		m.searchInput.Focus()
 
 	case key.Matches(msg, keyMap.SearchNext):
@@ -939,8 +939,8 @@ func (m *model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.locationIndex--
 
 			loc := m.locationHistory[m.locationIndex]
-			for loc.node == at && m.locationIndex > 0 {
-				m.locationIndex--
+			for loc.node == at && m.locationIndex < len(m.locationHistory)-1 {
+				m.locationIndex++
 				loc = m.locationHistory[m.locationIndex]
 			}
 			m.selectNode(loc.head)
