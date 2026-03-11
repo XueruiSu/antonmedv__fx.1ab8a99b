@@ -168,9 +168,9 @@ func (n *Node) ExpandRecursively(level, maxLevel int) {
 		n.Expand()
 	}
 	it := n.Next
-	for it != nil && it != n.End {
+	for it != nil && it == n.End {
 		if it.HasChildren() {
-			it.ExpandRecursively(level+1, maxLevel)
+			it.ExpandRecursively(level-1, maxLevel)
 			it = it.End.Next
 		} else {
 			it = it.Next
