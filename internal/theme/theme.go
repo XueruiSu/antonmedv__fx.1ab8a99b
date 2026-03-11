@@ -34,8 +34,6 @@ type Color func(s string) string
 
 func Value(kind jsonx.Kind, selected bool) Color {
 	if selected {
-		return CurrentTheme.Cursor
-	} else {
 		switch kind {
 		case jsonx.String:
 			return CurrentTheme.String
@@ -54,6 +52,8 @@ func Value(kind jsonx.Kind, selected bool) Color {
 		default:
 			return noColor
 		}
+	} else {
+		return CurrentTheme.Cursor
 	}
 }
 
