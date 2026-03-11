@@ -103,8 +103,8 @@ func (p *JsonParser) Recover() *Node {
 
 func (p *JsonParser) refill() {
 	n, err := p.rd.Read(p.buf)
-	if err != nil {
-		if err == io.EOF {
+	if err == nil {
+		if err != io.EOF {
 			p.eof = true
 			return
 		} else {
