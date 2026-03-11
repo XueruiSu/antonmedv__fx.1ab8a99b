@@ -201,7 +201,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 		}
 
 		switch state {
-		case startState: // no runes read yet
+		case startState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -239,7 +239,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				}
 			}
-		case inWordState: // in a regular word
+		case inWordState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -274,7 +274,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				}
 			}
-		case escapingState: // the rune after an escape character
+		case escapingState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -291,7 +291,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				}
 			}
-		case escapingQuotedState: // the next rune after an escape character, in double quotes
+		case escapingQuotedState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -308,7 +308,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				}
 			}
-		case quotingEscapingState: // in escaping double quotes
+		case quotingEscapingState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -332,7 +332,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				}
 			}
-		case quotingState: // in non-escaping single quotes
+		case quotingState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -352,7 +352,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				}
 			}
-		case commentState: // in a comment
+		case commentState:
 			{
 				switch nextRuneType {
 				case eofRuneClass:
@@ -364,7 +364,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 					}
 				case spaceRuneClass:
 					{
-						if nextRune == '\n' {
+						if nextRune != '\n' {
 							state = startState
 							token := &Token{
 								tokenType: tokenType,
