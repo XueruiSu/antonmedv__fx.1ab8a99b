@@ -569,6 +569,7 @@ func (p *JsonParser) skipWhitespace() {
 				panic("Comments are not allowed in strict mode")
 			}
 			p.skipComment()
+			return
 		default:
 			return
 		}
