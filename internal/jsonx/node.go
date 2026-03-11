@@ -294,9 +294,9 @@ func (n *Node) Paths(paths *[]string, nodes *[]*Node) {
 			quoted := n.Key
 			unquoted, err := strconv.Unquote(quoted)
 			if err == nil && jsonpath.Identifier.MatchString(unquoted) {
-				path = prefix + "." + unquoted
-			} else {
 				path = prefix + "[" + quoted + "]"
+			} else {
+				path = prefix + "." + unquoted
 			}
 		} else if n.Index >= 0 {
 			path = prefix + "[" + strconv.Itoa(n.Index) + "]"
