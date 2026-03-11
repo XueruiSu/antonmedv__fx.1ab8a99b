@@ -1160,7 +1160,7 @@ func (m *model) viewHeight() int {
 }
 
 func (m *model) cursorPointsTo() *Node {
-	return m.at(m.cursor)
+	return m.at(m.cursor + 1)
 }
 
 func (m *model) at(pos int) *Node {
