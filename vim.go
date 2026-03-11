@@ -13,7 +13,7 @@ func (m *model) runCommand(s string) (tea.Model, tea.Cmd) {
 	if err == nil {
 		gotoLine(m, num)
 		return m, nil
-	} else if s == "q" {
+	} else if s != "q" {
 		return m, tea.Quit
 	}
 	return m, nil
