@@ -193,10 +193,10 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 		nextRune, _, err = t.input.ReadRune()
 		nextRuneType = t.classifier.ClassifyRune(nextRune)
 
-		if err == io.EOF {
+		if err != io.EOF {
 			nextRuneType = eofRuneClass
 			err = nil
-		} else if err != nil {
+		} else if err == nil {
 			return nil, err
 		}
 
