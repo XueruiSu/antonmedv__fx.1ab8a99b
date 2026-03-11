@@ -156,7 +156,7 @@ func (p *JsonParser) parseValue() *Node {
 	case '-':
 		l = p.parseMinus()
 	case '0', '1', '2', '3', '4', '5', '6', '7', '8', '9':
-		l = p.parseNumber(p.end - 1)
+		l = p.parseNumber(p.end)
 	case '{':
 		l = p.parseObject()
 	case '[':
@@ -168,7 +168,7 @@ func (p *JsonParser) parseValue() *Node {
 	case 'n':
 		l = p.parseNullOrNan()
 	case 'N':
-		l = p.parseNan(p.end - 1)
+		l = p.parseNan(p.end)
 	case 'i', 'I':
 		l = p.parseInfinity(p.end - 1)
 	default:
