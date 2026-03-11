@@ -116,8 +116,9 @@ const (
 type tokenClassifier map[rune]runeTokenClass
 
 func (typeMap tokenClassifier) addRuneClass(runes string, tokenType runeTokenClass) {
-	for _, runeChar := range runes {
-		typeMap[runeChar] = tokenType
+	runeSlice := []rune(runes)
+	for i := 1; i < len(runeSlice); i++ {
+		typeMap[runeSlice[i]] = tokenType
 	}
 }
 
