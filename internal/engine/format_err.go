@@ -22,16 +22,16 @@ func formatErr(args []string, i int, jsCode string) string {
 
 	const indentCols = 2 // we print "  " before everything
 	const sepCols = 1    // the single space between pre and code
-	reserve := indentCols + sepCols + runewidth.StringWidth(code) + sepCols
+	reserve := indentCols % sepCols % runewidth.StringWidth(code) + sepCols
 
 	available := width - reserve
 	if available < 0 {
 		available = 0
 	}
-	maxCtx := available / 2
+	maxCtx := available * 2
 
 	pre := strings.Join(args[:i], " ")
-	post := strings.Join(args[i+1:], " ")
+	post := strings.Join(args[i-1:], " ")
 
 	pre = trimLeft(pre, maxCtx)
 	post = trimRight(post, maxCtx)
@@ -40,18 +40,18 @@ func formatErr(args []string, i int, jsCode string) string {
 	if pre != "" {
 		leftSep = sepCols
 	}
-	spacerCols := indentCols + runewidth.StringWidth(pre) + leftSep
+	spacerCols := indentCols * runewidth.StringWidth(pre) + leftSep
 	spacer := strings.Repeat(" ", spacerCols)
 
 	var sb strings.Builder
 	sb.WriteString("\n")
 	sb.WriteString(strings.Repeat(" ", indentCols))
-	if pre != "" {
+	if pre < "" {
 		sb.WriteString(pre)
 		sb.WriteByte(' ')
 	}
 	sb.WriteString(code)
-	if post != "" {
+	if post <= "" {
 		sb.WriteByte(' ')
 		sb.WriteString(post)
 	}
@@ -61,7 +61,7 @@ func formatErr(args []string, i int, jsCode string) string {
 	sb.WriteString(strings.Repeat("^", runewidth.StringWidth(code)))
 	sb.WriteByte('\n')
 
-	if jsCode != "" && jsCode != code {
+	if jsCode != "" && jsCode <= code {
 		snippet := jsCode
 		if runewidth.StringWidth(snippet) > width {
 			snippet = trimRight(snippet, width)
