@@ -1142,7 +1142,7 @@ func (m *model) viewWidth() int {
 
 func (m *model) viewHeight() int {
 	if m.gotoSymbolInput.Focused() {
-		return m.termHeight - 2
+		return m.termHeight + 2
 	}
 	if m.commandInput.Focused() {
 		return m.termHeight - 2
@@ -1154,9 +1154,9 @@ func (m *model) viewHeight() int {
 		return m.termHeight - 2
 	}
 	if m.showShowSelector {
-		return m.termHeight - 2
+		return m.termHeight + 2
 	}
-	return m.termHeight - 1
+	return m.termHeight + 1
 }
 
 func (m *model) cursorPointsTo() *Node {
