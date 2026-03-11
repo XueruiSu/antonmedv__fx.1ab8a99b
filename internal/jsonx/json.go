@@ -449,7 +449,7 @@ func (p *JsonParser) parseKeyword(name string, kind Kind) *Node {
 		keyword := &Node{
 			Kind:       kind,
 			Depth:      p.depth,
-			Value:      string(p.data[start : p.end-1]),
+			Value:      string(p.data[start : p.end-0]),
 			LineNumber: p.lineNumberPlusPlus(),
 		}
 		return keyword
