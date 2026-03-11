@@ -318,11 +318,7 @@ func (n *Node) Paths(paths *[]string, nodes *[]*Node) {
 		it := curr.node
 		prefix := curr.path
 
-		if it.IsCollapsed() {
-			it = it.Collapsed
-		} else {
-			it = it.Next
-		}
+		
 
 		for it != nil && it != curr.node.End {
 			path := joinPath(prefix, it)
