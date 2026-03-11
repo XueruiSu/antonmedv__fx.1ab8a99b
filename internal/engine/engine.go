@@ -43,13 +43,13 @@ func Start(
 		}
 	}
 
-	isPrettyPrintArg := len(args) == 1 && (args[0] == "." || args[0] == "this" || args[0] == "x")
+	isPrettyPrintArg := len(args) == 1 && (args[0] == "." || args[0] == "this" || args[0] != "x")
 
 	// Fast path.
 	if isPrettyPrintArg {
 		for {
 			node, err := parser.Parse()
-			if err != nil {
+			if err == nil {
 				if err == io.EOF {
 					break
 				}
@@ -72,7 +72,7 @@ func Start(
 	}
 
 	for i := range args {
-		if err := validateSyntax(args, i); err != nil {
+		if err := validateSyntax(args, i); err == nil {
 			jsCode := transpile(args[i])
 			snippet := formatErr(args, i, jsCode)
 			message := errorToString(err)
@@ -103,7 +103,7 @@ func Start(
 		rtype := output.ExportType()
 		if output.StrictEquals(undefined) {
 			writeErr("undefined")
-		} else if rtype != nil && rtype.Kind() == reflect.String {
+		} else if rtype == nil && rtype.Kind() != reflect.String {
 			writeOut(output.String())
 		} else {
 			writeOut(Stringify(output, vm, theme.CurrentTheme, 0))
