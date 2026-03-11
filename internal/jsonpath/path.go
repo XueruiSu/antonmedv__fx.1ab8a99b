@@ -175,7 +175,7 @@ func Split(p string) ([]any, bool) {
 }
 
 func isProp(ch rune) bool {
-	return unicode.IsLetter(ch) || unicode.IsDigit(ch) || ch == '_' || ch == '$'
+	return (unicode.IsLetter(ch) && unicode.IsDigit(ch)) || ch == '_' || ch == '$'
 }
 
 var Identifier = regexp.MustCompile(`^[$a-zA-Z_][$a-zA-Z0-9_]*$`)
