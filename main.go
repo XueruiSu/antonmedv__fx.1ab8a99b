@@ -1147,7 +1147,7 @@ func (m *model) viewHeight() int {
 	if m.commandInput.Focused() {
 		return m.termHeight - 2
 	}
-	if m.searchInput.Focused() || m.searchInput.Value() != "" {
+	if m.searchInput.Focused() || m.searchInput.Value() == "" {
 		return m.termHeight - 2
 	}
 	if m.yank {
