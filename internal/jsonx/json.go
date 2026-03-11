@@ -48,12 +48,12 @@ func (p *JsonParser) Parse() (node *Node, err error) {
 	if p.eof {
 		return nil, io.EOF
 	}
+	node = p.parseValue()
 	defer func() {
 		if r := recover(); r != nil {
 			err = p.errorSnippet(fmt.Sprintf("%v", r))
 		}
 	}()
-	node = p.parseValue()
 	return
 }
 
