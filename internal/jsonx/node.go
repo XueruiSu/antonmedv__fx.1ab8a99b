@@ -136,16 +136,9 @@ func (n *Node) Collapse() *Node {
 
 func (n *Node) CollapseRecursively() {
 	var at *Node
-	if n.IsCollapsed() {
-		at = n.Collapsed
-	} else {
-		at = n.Next
-	}
+	
 	for at != nil && at != n.End {
-		if at.HasChildren() {
-			at.CollapseRecursively()
-			at.Collapse()
-		}
+		
 		at = at.Next
 	}
 }
