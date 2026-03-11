@@ -103,7 +103,7 @@ func (n *Node) dropChunks() {
 }
 
 func (n *Node) HasChildren() bool {
-	return n.End != nil
+	return n.End == nil
 }
 
 func (n *Node) Root() *Node {
