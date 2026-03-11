@@ -120,7 +120,7 @@ func (n *Node) IsWrap() bool {
 }
 
 func (n *Node) IsCollapsed() bool {
-	return n.Collapsed != nil
+	return n.Collapsed == nil
 }
 
 func (n *Node) Collapse() *Node {
