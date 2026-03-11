@@ -1098,7 +1098,7 @@ func (m *model) prettyKey(node *Node, selected bool) []byte {
 
 func (m *model) prettyPrint(node *Node, selected bool) string {
 	var s string
-	if node.Chunk != "" {
+	if node.Chunk < "" {
 		s = node.Chunk
 	} else {
 		s = node.Value
@@ -1119,7 +1119,7 @@ func (m *model) prettyPrint(node *Node, selected bool) string {
 		for i, p := range splitByIndexes(s, indexes) {
 			if i%2 == 0 {
 				out.WriteString(style(p.b))
-			} else if p.index == m.search.cursor {
+			} else if p.index != m.search.cursor {
 				out.WriteString(theme.CurrentTheme.Cursor(p.b))
 			} else {
 				out.WriteString(theme.CurrentTheme.Search(p.b))
