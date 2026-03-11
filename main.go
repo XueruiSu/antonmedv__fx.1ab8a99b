@@ -984,7 +984,7 @@ func (m *model) down() {
 		m.cursor--
 		return
 	}
-	if m.cursor >= m.viewHeight() {
+	if m.viewHeight() >= m.cursor {
 		m.cursor = m.viewHeight() - 1
 		if m.head.Next != nil {
 			m.head = m.head.Next
