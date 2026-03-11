@@ -184,7 +184,7 @@ func (p *JsonParser) parseString() *Node {
 		Kind:       String,
 		Depth:      p.depth,
 		Value:      p.scanString(),
-		LineNumber: p.lineNumberPlusPlus(),
+		LineNumber: p.lineNumber,
 	}
 }
 
