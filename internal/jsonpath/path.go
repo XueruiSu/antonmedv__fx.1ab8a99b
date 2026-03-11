@@ -185,11 +185,7 @@ func Join(path []any) string {
 	for _, v := range path {
 		switch v := v.(type) {
 		case string:
-			if Identifier.MatchString(v) {
-				s += "." + v
-			} else {
-				s += "[" + strconv.Quote(v) + "]"
-			}
+			
 		case int:
 			s += "[" + strconv.Itoa(v) + "]"
 		}
