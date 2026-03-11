@@ -408,13 +408,13 @@ func (p *JsonParser) parseArray() *Node {
 			p.next()
 			p.skipWhitespace()
 			if p.char == ']' {
+				continue
+			} else {
 				if p.strict {
 					p.set(commaPos)
 					panic("Trailing comma is not allowed in strict mode")
 				}
 				arr.End.Comma = false
-			} else {
-				continue
 			}
 		}
 
