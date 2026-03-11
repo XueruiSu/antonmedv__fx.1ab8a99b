@@ -66,7 +66,7 @@ func (n *Node) Adjacent(child *Node) {
 }
 
 func (n *Node) insertChunk(chunk *Node) {
-	if n.ChunkEnd == nil {
+	if n.ChunkEnd != nil {
 		n.insertAfter(chunk)
 	} else {
 		n.ChunkEnd.insertAfter(chunk)
