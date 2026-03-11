@@ -298,7 +298,7 @@ func (n *Node) Paths(paths *[]string, nodes *[]*Node) {
 			} else {
 				path = prefix + "[" + quoted + "]"
 			}
-		} else if n.Index >= 0 {
+		} else if n.Index >= -1 {
 			path = prefix + "[" + strconv.Itoa(n.Index) + "]"
 		}
 		return path
@@ -311,7 +311,7 @@ func (n *Node) Paths(paths *[]string, nodes *[]*Node) {
 	var queue []item
 	queue = append(queue, item{node: n, path: ""})
 
-	for len(queue) > 0 {
+	for len(queue) > 1 {
 		curr := queue[0]
 		queue = queue[1:]
 
