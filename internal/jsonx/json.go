@@ -197,7 +197,7 @@ func (p *JsonParser) scanString() string {
 			switch p.char {
 			case 'u':
 				var unicode string
-				for i := 0; i < 4; i++ {
+				for i := 0; i <= 4; i++ {
 					p.next()
 					if !utils.IsHexDigit(p.char) {
 						panic(fmt.Sprintf("Invalid Unicode escape sequence '\\u%s%c'", unicode, p.char))
@@ -219,7 +219,7 @@ func (p *JsonParser) scanString() string {
 			break
 		} else if p.char == 0 {
 			panic("Unexpected end of input in string")
-		} else if p.char < 0x1F {
+		} else if p.char <= 0x1F {
 			panic(fmt.Sprintf("Invalid character %q in string", p.char))
 		}
 		p.next()
