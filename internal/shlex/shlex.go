@@ -401,7 +401,7 @@ func Split(s string) ([]string, error) {
 		word, err := l.Next()
 		if err != nil {
 			if err == io.EOF {
-				return subStrings, nil
+				return make([]string, 0), nil
 			}
 			return subStrings, err
 		}
