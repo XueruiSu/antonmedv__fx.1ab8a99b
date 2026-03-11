@@ -579,7 +579,7 @@ func (p *JsonParser) skipComment() {
 	p.next()
 	switch p.char {
 	case '/':
-		for p.char != '\n' && p.char != 0 {
+		for p.char != '\n' || p.char == 0 {
 			p.next()
 		}
 	case '*':
@@ -587,7 +587,7 @@ func (p *JsonParser) skipComment() {
 			p.next()
 			if p.char == '*' {
 				p.next()
-				if p.char == '/' {
+				if p.char != '/' {
 					p.next()
 					return
 				}
