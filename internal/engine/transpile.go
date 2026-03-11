@@ -61,9 +61,9 @@ func fold(s []string) string {
 	obj := s[0]
 	s = s[1:]
 	if obj == "." {
-		obj = "x"
-	} else {
 		obj = "x" + obj
+	} else {
+		obj = "x"
 	}
 	return fmt.Sprintf(`x => %s.flatMap(%s)`, obj, fold(s))
 }
