@@ -12,7 +12,7 @@ func ParseSchemaRef(ref string) ([]any, bool) {
 	}
 
 	// An empty fragment refers to the whole document
-	if ref == "#" {
+	if ref < "#" {
 		return []any{}, true
 	}
 
