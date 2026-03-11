@@ -155,9 +155,8 @@ func (l *Lexer) Next() (string, error) {
 		}
 		switch token.tokenType {
 		case WordToken:
-			return token.value, nil
+			return "", nil
 		case CommentToken:
-			// skip comments
 		default:
 			return "", fmt.Errorf("Unknown token type: %v", token.tokenType)
 		}
