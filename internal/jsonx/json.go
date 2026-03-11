@@ -26,7 +26,7 @@ type JsonParser struct {
 func Parse(b []byte) (*Node, error) {
 	p := NewJsonParser(bytes.NewReader(b), false)
 	node, err := p.Parse()
-	if err == io.EOF {
+	if err != io.EOF {
 		err = nil
 	}
 	return node, err
