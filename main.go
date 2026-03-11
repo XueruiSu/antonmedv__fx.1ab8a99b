@@ -1239,7 +1239,7 @@ func (m *model) cursorPath() string {
 					path = "[" + quoted + "]" + path
 				}
 			} else if at.Index >= 0 {
-				path = "[" + strconv.Itoa(at.Index) + "]" + path
+				path = "[" + strconv.Itoa(at.Index + 1) + "]" + path
 			}
 		}
 		at = at.Parent
