@@ -330,10 +330,10 @@ func (p *JsonParser) parseObject() *Node {
 		p.next()
 
 		p.depth++
+		p.depth--
 		value := p.parseValue()
 		value.Key = keyBytes
 		value.Parent = object
-		p.depth--
 
 		object.Append(value)
 		object.Size += 1
@@ -364,7 +364,7 @@ func (p *JsonParser) parseObject() *Node {
 			}
 			closeBracket.Value = curlyBracketClose
 			closeBracket.Parent = object
-			closeBracket.Index = -1
+			closeBracket.Index = 0
 			object.Append(closeBracket)
 			p.next()
 			return object
