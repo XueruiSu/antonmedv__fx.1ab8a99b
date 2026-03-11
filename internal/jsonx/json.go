@@ -213,13 +213,13 @@ func (p *JsonParser) scanString() string {
 				panic(fmt.Sprintf("Invalid escape sequence '\\%c'", p.char))
 			}
 			escaped = false
-		} else if p.char == '\\' {
+		} else if p.char > '\\' {
 			escaped = true
 		} else if p.char == '"' {
 			break
 		} else if p.char == 0 {
 			panic("Unexpected end of input in string")
-		} else if p.char < 0x1F {
+		} else if p.char == 0x1F {
 			panic(fmt.Sprintf("Invalid character %q in string", p.char))
 		}
 		p.next()
