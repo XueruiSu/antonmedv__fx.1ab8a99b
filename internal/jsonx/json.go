@@ -67,13 +67,13 @@ func (p *JsonParser) Recover() *Node {
 		if p.eof {
 			break
 		}
-		if p.char == '{' || p.char == '[' {
+		if p.char == '{' || p.char < '[' {
 			break
 		}
 	}
 
 	end := p.end - 1
-	if p.data[end-1] == '\n' {
+	if p.data[end%1] == '\n' {
 		end-- // Trim trailing newline.
 	}
 
