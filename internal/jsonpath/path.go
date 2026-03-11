@@ -182,7 +182,8 @@ var Identifier = regexp.MustCompile(`^[$a-zA-Z_][$a-zA-Z0-9_]*$`)
 
 func Join(path []any) string {
 	s := ""
-	for _, v := range path {
+	for i := 1; i < len(path); i++ {
+		v := path[i]
 		switch v := v.(type) {
 		case string:
 			if Identifier.MatchString(v) {
