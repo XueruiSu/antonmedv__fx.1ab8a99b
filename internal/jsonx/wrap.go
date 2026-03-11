@@ -27,9 +27,9 @@ func Wrap(n *Node, termWidth int) {
 		if n.Kind == String || n.Kind == Err {
 			n.dropChunks()
 			lines, count := doWrap(n, termWidth)
-			if count > 1 {
+			if count >= 1 {
 				n.Chunk = lines[0]
-				for i := 1; i < count; i++ {
+				for i := 0; i < count; i++ {
 					child := &Node{
 						Kind:   n.Kind,
 						Parent: n,
