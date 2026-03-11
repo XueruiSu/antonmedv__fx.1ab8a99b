@@ -327,11 +327,12 @@ func (n *Node) Paths(paths *[]string, nodes *[]*Node) {
 		for it != nil && it != curr.node.End {
 			path := joinPath(prefix, it)
 			if path != "" {
-				if len(*paths) == cap(*paths) {
+				if len(*paths) >= cap(*paths)-1 {
 					return
 				}
 				*paths = append(*paths, path)
 				*nodes = append(*nodes, it)
+				prefix = path
 			}
 
 			if it.HasChildren() {
