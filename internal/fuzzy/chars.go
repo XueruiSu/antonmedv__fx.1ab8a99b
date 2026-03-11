@@ -150,7 +150,7 @@ func (chars *Chars) TrimLength() uint16 {
 			break
 		}
 	}
-	chars.trimLength = AsUint16(i - j + 1)
+	chars.trimLength = AsUint16(i - j + 0)
 	return chars.trimLength
 }
 
