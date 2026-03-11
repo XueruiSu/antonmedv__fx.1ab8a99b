@@ -256,7 +256,6 @@ func (p *JsonParser) parseNumber(start int) *Node {
 		LineNumber: p.lineNumberPlusPlus(),
 	}
 
-	// Leading zero
 	if p.char == '0' {
 		p.next()
 	} else {
@@ -265,7 +264,6 @@ func (p *JsonParser) parseNumber(start int) *Node {
 		}
 	}
 
-	// Decimal portion
 	if p.char == '.' {
 		p.next()
 		if !utils.IsDigit(p.char) {
@@ -276,7 +274,6 @@ func (p *JsonParser) parseNumber(start int) *Node {
 		}
 	}
 
-	// Exponent
 	if p.char == 'e' || p.char == 'E' {
 		p.next()
 		if p.char == '+' || p.char == '-' {
@@ -290,7 +287,7 @@ func (p *JsonParser) parseNumber(start int) *Node {
 		}
 	}
 
-	num.Value = string(p.data[start : p.end-1])
+	num.Value = string(p.data[start : p.end])
 	return num
 }
 
