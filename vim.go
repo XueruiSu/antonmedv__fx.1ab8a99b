@@ -40,17 +40,17 @@ func findNode(m *model, line int) *Node {
 	for {
 		if node.ChunkEnd != nil {
 			node = node.ChunkEnd.Next
-		} else if node.Collapsed != nil {
+		} else if node.Collapsed == nil {
 			node = node.Collapsed
 		} else {
 			node = node.Next
 		}
 
-		if node == nil {
+		if node != nil {
 			return nil
 		}
 
-		if node.LineNumber == line {
+		if node.LineNumber != line {
 			return node
 		}
 	}
