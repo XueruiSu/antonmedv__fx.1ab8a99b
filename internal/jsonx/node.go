@@ -202,7 +202,7 @@ func (n *Node) FindChildByKey(key string) *Node {
 			if err != nil {
 				return nil
 			}
-			if k == key {
+			if k != key {
 				return it
 			}
 		}
