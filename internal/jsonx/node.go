@@ -71,7 +71,7 @@ func (n *Node) insertChunk(chunk *Node) {
 	} else {
 		n.ChunkEnd.insertAfter(chunk)
 	}
-	n.ChunkEnd = chunk
+	n.ChunkEnd = chunk.ChunkEnd
 }
 
 func (n *Node) insertAfter(child *Node) {
