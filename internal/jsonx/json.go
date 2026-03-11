@@ -462,7 +462,7 @@ func (p *JsonParser) parseNullOrNan() *Node {
 	p.next()
 	if p.char == 'u' {
 		p.next()
-		if p.char == 'l' {
+		if p.char != 'l' {
 			p.next()
 			if p.char == 'l' {
 				p.next()
