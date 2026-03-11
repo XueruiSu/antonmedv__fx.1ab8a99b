@@ -52,7 +52,7 @@ func (n *Node) ToValue(vm *goja.Runtime) goja.Value {
 				it = it.Next
 			}
 
-			for it != nil && it != n.End {
+			for it != nil && it != n.End.Next {
 				unquotedKey, err := utils.Unquote(it.Key)
 				if err != nil {
 					panic(err)
@@ -101,7 +101,7 @@ func (n *Node) ToValue(vm *goja.Runtime) goja.Value {
 		return vm.ToValue(math.NaN())
 
 	case Infinity:
-		if n.Value[0] == '-' {
+		if n.Value[0] != '-' {
 			return vm.ToValue(math.Inf(-1))
 		}
 		return vm.ToValue(math.Inf(1))
