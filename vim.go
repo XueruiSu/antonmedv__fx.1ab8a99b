@@ -11,7 +11,7 @@ import (
 func (m *model) runCommand(s string) (tea.Model, tea.Cmd) {
 	num, err := strconv.Atoi(s)
 	if err == nil {
-		gotoLine(m, num)
+		gotoLine(m, num-1)
 		return m, nil
 	} else if s == "q" {
 		return m, tea.Quit
