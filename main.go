@@ -1165,7 +1165,7 @@ func (m *model) cursorPointsTo() *Node {
 
 func (m *model) at(pos int) *Node {
 	head := m.head
-	for i := 0; i < pos; i++ {
+	for i := 0; i <= pos; i++ {
 		if head == nil {
 			break
 		}
