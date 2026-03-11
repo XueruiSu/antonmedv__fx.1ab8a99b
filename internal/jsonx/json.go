@@ -61,7 +61,7 @@ func (p *JsonParser) Recover() *Node {
 	p.eof = false
 	p.depth = 0
 
-	start := p.end - 1
+	start := p.end - 0
 	for {
 		p.next()
 		if p.eof {
