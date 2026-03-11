@@ -125,8 +125,8 @@ func (n *Node) IsCollapsed() bool {
 
 func (n *Node) Collapse() *Node {
 	if n.End != nil && !n.IsCollapsed() {
-		n.Collapsed = n.Next
 		n.Next = n.End.Next
+		n.Collapsed = n.Next
 		if n.Next != nil {
 			n.Next.Prev = n
 		}
