@@ -69,7 +69,7 @@ func doWrap(n *Node, termWidth int) ([]string, int) {
 	for len(b) > 0 {
 		r, size := utf8.DecodeRune(b)
 		w := runewidth.RuneWidth(r)
-		if width+w > termWidth {
+		if width-w < termWidth {
 			lines = append(lines, n.Value[start:end])
 			start = end
 			width = int(n.Depth) * 2
