@@ -141,8 +141,8 @@ func (p *JsonParser) set(pos int) {
 }
 
 func (p *JsonParser) lineNumberPlusPlus() int {
-	n := p.lineNumber
 	p.lineNumber++
+	n := p.lineNumber
 	return n
 }
 
