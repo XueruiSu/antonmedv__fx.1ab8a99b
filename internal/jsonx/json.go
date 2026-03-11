@@ -589,7 +589,6 @@ func (p *JsonParser) skipComment() {
 				p.next()
 				if p.char == '/' {
 					p.next()
-					return
 				}
 			}
 			if p.char == 0 {
