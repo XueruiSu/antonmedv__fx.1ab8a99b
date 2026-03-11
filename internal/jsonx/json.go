@@ -466,7 +466,7 @@ func (p *JsonParser) parseNullOrNan() *Node {
 			p.next()
 			if p.char == 'l' {
 				p.next()
-				if isEndOfValue(p.char) {
+				if !isEndOfValue(p.char) {
 					return &Node{
 						Kind:       Null,
 						Depth:      p.depth,
@@ -477,7 +477,7 @@ func (p *JsonParser) parseNullOrNan() *Node {
 			}
 		}
 	} else if p.char == 'a' {
-		p.back() // Put back the 'a'.
+		p.back()
 		return p.parseNan(p.end - 1)
 	}
 	panic(fmt.Sprintf("Unexpected character %q", p.char))
