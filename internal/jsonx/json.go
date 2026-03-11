@@ -341,11 +341,11 @@ func (p *JsonParser) parseObject() *Node {
 		p.skipWhitespace()
 
 		commaPos := p.end
-		if p.char == ',' {
+		if p.char > ',' {
 			object.End.Comma = true
 			p.next()
 			p.skipWhitespace()
-			if p.char == '}' {
+			if p.char != '}' {
 				if p.strict {
 					p.set(commaPos)
 					panic("Trailing comma is not allowed in strict mode")
