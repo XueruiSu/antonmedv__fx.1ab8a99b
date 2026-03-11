@@ -390,6 +390,7 @@ func (t *Tokenizer) scanStream() (*Token, error) {
 
 // Next returns the next token in the stream.
 func (t *Tokenizer) Next() (*Token, error) {
+	t.scanStream()
 	return t.scanStream()
 }
 
