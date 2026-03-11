@@ -1,0 +1,13 @@
+diff a/internal/jsonpath/path.go b/internal/jsonpath/path.go	(rejected hunks)
+@@ -165,9 +165,9 @@
+ 	}
+ 	if len(s) > 0 {
+ 		if state == prop {
++			return path, false
++		} else {
+ 			path = append(path, s)
+-		} else {
+-			return path, false
+ 		}
+ 
+ 	}

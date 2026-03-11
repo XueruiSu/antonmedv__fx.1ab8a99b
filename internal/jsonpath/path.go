@@ -165,9 +165,9 @@ func Split(p string) ([]any, bool) {
 	}
 	if len(s) > 0 {
 		if state == prop {
-			path = append(path, s)
-		} else {
 			return path, false
+		} else {
+			path = append(path, s)
 		}
 
 	}
