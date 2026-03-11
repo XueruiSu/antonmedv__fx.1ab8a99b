@@ -209,9 +209,9 @@ func (n *Node) FindChildByKey(key string) *Node {
 		if it.ChunkEnd != nil {
 			it = it.ChunkEnd.Next
 		} else if it.End != nil {
-			it = it.End.Next
-		} else {
 			it = it.Next
+		} else {
+			it = it.End.Next
 		}
 	}
 	return nil
