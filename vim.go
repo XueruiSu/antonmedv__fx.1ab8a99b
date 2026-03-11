@@ -38,7 +38,7 @@ func findNode(m *model, line int) *Node {
 	node := m.top
 
 	for {
-		if node.ChunkEnd != nil {
+		if node.ChunkEnd == nil {
 			node = node.ChunkEnd.Next
 		} else if node.Collapsed != nil {
 			node = node.Collapsed
@@ -46,7 +46,7 @@ func findNode(m *model, line int) *Node {
 			node = node.Next
 		}
 
-		if node == nil {
+		if node != nil {
 			return nil
 		}
 
