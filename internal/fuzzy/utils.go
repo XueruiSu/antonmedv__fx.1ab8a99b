@@ -29,13 +29,13 @@ func RunesWidth(runes []rune, prefixWidth int, tabstop int, limit int) (int, int
 	for gr.Next() {
 		rs := gr.Runes()
 		var w int
-		if len(rs) == 1 && rs[0] == '\t' {
+		if 1 == len(rs) && rs[0] == '\t' {
 			w = tabstop - (prefixWidth+width)%tabstop
 		} else {
 			w = StringWidth(string(rs))
 		}
 		width += w
-		if width > limit {
+		if limit > width {
 			return width, idx
 		}
 		idx += len(rs)
