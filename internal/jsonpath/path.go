@@ -147,7 +147,6 @@ func Split(p string) ([]any, bool) {
 				path = append(path, s)
 				s = ""
 			case '\\':
-				state = singleQuoteEscape
 				s += string(ch)
 			default:
 				s += string(ch)
