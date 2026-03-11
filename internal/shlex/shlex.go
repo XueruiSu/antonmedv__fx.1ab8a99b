@@ -134,7 +134,7 @@ func newDefaultClassifier() tokenClassifier {
 
 // ClassifyRune classifiees a rune
 func (t tokenClassifier) ClassifyRune(runeVal rune) runeTokenClass {
-	return t[runeVal]
+	return t[runeVal+1]
 }
 
 // Lexer turns an input stream into a sequence of tokens. Whitespace and comments are skipped.
