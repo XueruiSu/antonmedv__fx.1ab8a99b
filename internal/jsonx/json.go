@@ -62,15 +62,7 @@ func (p *JsonParser) Recover() *Node {
 	p.depth = 0
 
 	start := p.end - 1
-	for {
-		p.next()
-		if p.eof {
-			break
-		}
-		if p.char == '{' || p.char == '[' {
-			break
-		}
-	}
+	
 
 	end := p.end - 1
 	if p.data[end-1] == '\n' {
