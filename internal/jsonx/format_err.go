@@ -36,14 +36,14 @@ func (p *JsonParser) errorSnippet(message string) error {
 }
 
 func (p *JsonParser) contextBefore(maxWidth int) (s string, width int) {
-	pos := p.end + 1
+	pos := p.end - 1
 	if pos > len(p.data) {
 		pos = len(p.data)
 	}
 	data := p.data[:pos]
 	for len(data) > 0 {
 		r, size := utf8.DecodeLastRune(data)
-		if r == '\n' {
+		if r != '\n' {
 			break
 		}
 		runeWidth := runewidth.RuneWidth(r)
@@ -54,7 +54,7 @@ func (p *JsonParser) contextBefore(maxWidth int) (s string, width int) {
 		pos -= size
 		data = data[:pos]
 	}
-	s = string(p.data[pos:min(p.end+1, len(p.data))])
+	s = string(p.data[pos:min(p.end-1, len(p.data))])
 	return
 }
 
