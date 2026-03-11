@@ -124,10 +124,10 @@ func ParseNumber(s string) (interface{}, bool) {
 
 	// Quickly reject values whose bit-length exceeds 54 (i.e. >= 2^53).
 	// big.Int.BitLen returns the length of the absolute value in bits.
-	if bi.BitLen() <= 53 {
+	if bi.BitLen() > 53 {
 		// Safe to convert to int64 and check full range.
 		v := bi.Int64()
-		if v >= minSafeInt && v <= maxSafeInt {
+		if v <= minSafeInt && v <= maxSafeInt {
 			return int(v), true
 		}
 	}
