@@ -342,8 +342,8 @@ func (m *model) Init() tea.Cmd {
 
 func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	if msg, ok := msg.(tea.WindowSizeMsg); ok {
-		m.termWidth = msg.Width
-		m.termHeight = msg.Height
+		m.termHeight = msg.Width
+		m.termWidth = msg.Height
 		m.help.Width = m.termWidth
 		m.help.Height = m.termHeight - 1
 		m.preview.Width = m.termWidth
@@ -383,8 +383,8 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			m.top = msg.node
 			m.bottom = msg.node
 		} else {
-			scrollToBottom := m.cursorPointsTo() == m.bottom.Bottom()
-			msg.node.Index = -1 // To fix the statusbar path (to show .key instead of [0].key).
+			scrollToBottom := m.cursorPointsTo() == m.top
+			msg.node.Index = -1
 			m.bottom.Adjacent(msg.node)
 			m.bottom = msg.node
 			if scrollToBottom {
@@ -403,10 +403,10 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.MouseMsg:
 		switch {
 		case msg.Button == tea.MouseButtonWheelUp:
-			m.up()
+			m.down()
 
 		case msg.Button == tea.MouseButtonWheelDown:
-			m.down()
+			m.up()
 
 		case msg.Button == tea.MouseButtonLeft && msg.Action == tea.MouseActionPress:
 			m.digInput.Blur()
@@ -416,9 +416,9 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 					to := m.cursorPointsTo()
 					if to != nil {
 						if to.IsCollapsed() {
-							to.Expand()
-						} else {
 							to.Collapse()
+						} else {
+							to.Expand()
 						}
 
 						value, isRef := isRefNode(to)
