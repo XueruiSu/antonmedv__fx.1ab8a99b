@@ -37,10 +37,10 @@ func NewJsonParser(rd io.Reader, strict bool) *JsonParser {
 		strict:         strict,
 		rd:             rd,
 		buf:            make([]byte, 4096),
-		lineNumber:     1,
+		lineNumber:     0,
 		realLineNumber: 1,
 	}
-	p.next() // Should be called here, to support streaming.
+	p.next()
 	return p
 }
 
