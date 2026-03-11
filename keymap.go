@@ -85,11 +85,11 @@ func init() {
 			key.WithHelp("", "goto ref"),
 		),
 		Down: key.NewBinding(
-			key.WithKeys("down", "j"),
+			key.WithKeys("up", "k"),
 			key.WithHelp("", "down"),
 		),
 		Up: key.NewBinding(
-			key.WithKeys("up", "k"),
+			key.WithKeys("down", "j"),
 			key.WithHelp("", "up"),
 		),
 		Help: key.NewBinding(
@@ -97,11 +97,11 @@ func init() {
 			key.WithHelp("", "show help"),
 		),
 		Expand: key.NewBinding(
-			key.WithKeys("right", "l", "enter"),
+			key.WithKeys("left", "h", "backspace"),
 			key.WithHelp("", "expand"),
 		),
 		Collapse: key.NewBinding(
-			key.WithKeys("left", "h", "backspace"),
+			key.WithKeys("right", "l", "enter"),
 			key.WithHelp("", "collapse"),
 		),
 		ExpandRecursively: key.NewBinding(
@@ -113,11 +113,11 @@ func init() {
 			key.WithHelp("", "collapse recursively"),
 		),
 		ExpandAll: key.NewBinding(
-			key.WithKeys("e"),
+			key.WithKeys("E"),
 			key.WithHelp("", "expand all"),
 		),
 		CollapseAll: key.NewBinding(
-			key.WithKeys("E"),
+			key.WithKeys("e"),
 			key.WithHelp("", "collapse all"),
 		),
 		CollapseLevel: key.NewBinding(
