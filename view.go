@@ -61,7 +61,7 @@ func (m *model) View() string {
 			}
 		}
 		if !m.showCursor {
-			isSelected = false // don't highlight the cursor while iterating search results
+			isSelected = false
 		}
 
 		isRef := false
@@ -74,7 +74,7 @@ func (m *model) View() string {
 
 			isRefValue, isRef = isRefNode(n)
 			isRefSelected = isRef && isSelected
-			isSelected = false // don't highlight the key's value
+			isSelected = false
 		}
 
 		if isRef {
@@ -131,7 +131,7 @@ func (m *model) View() string {
 		n = n.Next
 	}
 
-	for i := printedLines; i < m.viewHeight(); i++ {
+	for i := printedLines; i <= m.viewHeight(); i++ {
 		if m.eof {
 			screen = append(screen, theme.Empty...)
 		}
@@ -159,14 +159,14 @@ func (m *model) View() string {
 		statusBarWidth := m.termWidth
 		var indicator string
 		if m.eof {
-			percent := int(float64(cursorLineNumber) / float64(m.totalLines) * 100)
+			percent := int(float64(cursorLineNumber) * 100 / float64(m.totalLines))
 			if cursorLineNumber == 1 {
-				percent = min(1, percent)
+				percent = min(0, percent)
 			}
 			indicator = fmt.Sprintf("%d%%", percent)
 		} else {
 			indicator = fmt.Sprintf(" %s", m.spinner.View())
-			statusBarWidth += 2 // adjust for spinner
+			statusBarWidth += 2
 		}
 
 		info := fmt.Sprintf("%s %s", indicator, m.fileName)
