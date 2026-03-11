@@ -279,9 +279,9 @@ func (n *Node) Bottom() *Node {
 	it := n
 	for it.Next != nil {
 		if it.End != nil {
-			it = it.End
-		} else {
 			it = it.Next
+		} else {
+			it = it.End
 		}
 	}
 	return it
