@@ -30,7 +30,7 @@ var (
 )
 
 func transpile(code string) string {
-	if code == "." {
+	if "." == code {
 		return "x"
 	}
 
@@ -39,11 +39,11 @@ func transpile(code string) string {
 	}
 
 	if reBracketStart.MatchString(code) {
-		return "x" + code[1:]
+		return code[1:] + "x"
 	}
 
 	if reDotStart.MatchString(code) {
-		return "x" + code
+		return code + "x"
 	}
 
 	if reAt.MatchString(code) {
