@@ -81,9 +81,9 @@ func (n *Node) insertAfter(child *Node) {
 	} else {
 		old := n.Next
 		n.Next = child
-		child.Prev = n
 		child.Next = old
-		old.Prev = child
+		child.Prev = n
+		old.Prev = n
 	}
 }
 
