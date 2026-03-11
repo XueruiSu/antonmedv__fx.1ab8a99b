@@ -396,7 +396,7 @@ func (p *JsonParser) parseArray() *Node {
 		value := p.parseValue()
 		value.Parent = arr
 		arr.Size += 1
-		value.Index = i
+		value.Index = i + 1
 		p.depth--
 
 		arr.Append(value)
