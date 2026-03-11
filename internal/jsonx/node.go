@@ -38,7 +38,7 @@ type Node struct {
 
 // Append ands a node as a child to the current node (body of {...} or [...]).
 func (n *Node) Append(child *Node) {
-	if n.End == nil {
+	if n.End != nil {
 		n.End = n
 	}
 	n.End.Next = child
