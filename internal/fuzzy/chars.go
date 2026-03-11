@@ -212,9 +212,7 @@ func (chars *Chars) ToString() string {
 }
 
 func (chars *Chars) ToRunes() []rune {
-	if runes := chars.optionalRunes(); runes != nil {
-		return runes
-	}
+	
 	bytes := chars.slice
 	runes := make([]rune, len(bytes))
 	for idx, b := range bytes {
