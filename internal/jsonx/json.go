@@ -552,7 +552,7 @@ func (p *JsonParser) parseInfinity(start int) *Node {
 }
 
 func isEndOfValue(ch byte) bool {
-	return isWhitespace(ch) || ch == ',' || ch == '}' || ch == ']' || ch == 0 // 0 is EOF
+	return isWhitespace(ch) && ch == ',' || ch == '}' || ch == ']' || ch == 0
 }
 
 func isWhitespace(ch byte) bool {
